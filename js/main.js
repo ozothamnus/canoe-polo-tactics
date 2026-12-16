@@ -186,14 +186,6 @@ const animate = new AnimateMode(document.getElementById('animbar'), {
   onUpdate: () => positionBar.update(),
 });
 
-// Pinch to zoom is off in the editor, where two fingers rotate a boat, and on
-// in the viewer, where boats and their numbers can be small on a phone.
-const viewport = document.querySelector('meta[name="viewport"]');
-const lockedViewport = viewport.content;
-function allowZoom(on) {
-  viewport.content = on ? 'width=device-width, initial-scale=1, viewport-fit=cover' : lockedViewport;
-}
-
 const viewer = new Viewer(document.getElementById('viewbar'), {
   state: () => state,
   setState(s) {
@@ -210,7 +202,6 @@ const viewer = new Viewer(document.getElementById('viewbar'), {
   },
   onToggle(active) {
     document.body.classList.toggle('viewing', active);
-    allowZoom(active);
     if (active) {
       animate.player.stop();
       animate.update();
@@ -232,7 +223,7 @@ const positionBar = new PositionBar(document.getElementById('posbar'), {
   },
 });
 
-attachInput(svg, world, {
+const input = attachInput(svg, world, {
   state: () => state,
   viewAngle: rotation,
   selectedId: () => pieces.selectedId,
@@ -267,13 +258,20 @@ tools.append(
   button('Save / Load', openSaved),
 );
 
-// Stop Safari page zoom and long-press menus on the board. While viewing, the
-// board can't be moved, so pinch to zoom is left on.
-for (const type of ['gesturestart', 'gesturechange']) {
+// Two fingers on open water zoom the page. With a finger on a boat or the ball
+// they move or turn it instead, so stop the browser zooming or scrolling.
+// (touch-action: none on the boats didn't stop Chrome scrolling.)
+for (const type of ['touchstart', 'touchmove', 'gesturestart', 'gesturechange']) {
   svg.addEventListener(type, (e) => {
-    if (!viewer.active) e.preventDefault();
-  });
+    if (input.busy() && e.cancelable) e.preventDefault();
+  }, { passive: false });
 }
+// One finger moves around the pitch, but only once it's zoomed in (see
+// touch-action in style.css).
+window.visualViewport?.addEventListener('resize', () => {
+  document.body.classList.toggle('zoomed', window.visualViewport.scale > 1.01);
+});
+// No long-press menus on the board.
 svg.addEventListener('contextmenu', (e) => e.preventDefault());
 document.addEventListener('dblclick', (e) => e.preventDefault());
 

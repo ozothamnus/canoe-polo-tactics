@@ -97,3 +97,7 @@ js/animation.js   frames, playback, interpolation
 ## Phase 9 — Phone layout
 
 - [x] **27. Buttons that fit on a phone**: Save / Load and the animation bar wrap instead of cutting off buttons and names, and the hint text in boxes meets WCAG 2.2 AA contrast.
+
+## Phase 10 — Zoom on the board
+
+- [x] **28. Pinch to zoom on the board**: two fingers on open water zoom, one finger moves around once zoomed in. Boats, the ball, two-finger rotate and drawing work as before. Menus use 16px text so iPhones don't zoom in by themselves.

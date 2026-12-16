@@ -66,7 +66,7 @@ A self-contained website for demonstrating canoe polo tactics to a team, similar
 - Opening a share link goes straight to a **viewer**, with no dialog and no main toolbar: the pitch and one slim bar with the name, **Save**, **Edit** and **Close**. Name clashes are saved as "Name (2)".
 - For an animation the bar also has **Play / Pause / Replay** and a draggable progress bar. It starts by itself after 2 seconds on the first frame, unless the viewer presses Play, drags the bar, or leaves first. If the device has Reduce Motion turned on (`prefers-reduced-motion: reduce`), it waits on the first frame until the viewer presses Play. Speed is as set by the sender.
 - The board is announced to screen readers as an image, with the name of the play.
-- Pinch to zoom works in the viewer, because boat numbers are very small on a phone. It stays off in the editor, where two fingers rotate a boat.
+- Pinch to zoom works in the viewer, because boat numbers are very small on a phone. (On the board too: see Touch Support.)
 - Pieces can't be moved while viewing. **Close** restores the board underneath. **Edit** opens the item in the full app, asking first only if that would lose unsaved work.
 - Links can also be pasted into **Save / Load → Paste a shared link**, which is how a link gets into an iOS home-screen app (iOS opens links in Safari).
 - Lines are not included, since they are never saved.
@@ -75,6 +75,8 @@ A self-contained website for demonstrating canoe polo tactics to a team, similar
 - Multi-touch gestures:
   - Two-finger rotate on a boat.
   - Move more than one piece at once (one finger per piece).
+  - Pinch to zoom, with both fingers on open water. Once zoomed in, one finger on open water moves around. A finger on a boat or the ball always moves that piece, and a second finger still rotates the boat.
+  - In draw mode, one finger draws and two fingers zoom. A line the first finger had started is dropped.
 
 ## Priority 2 — Animation
 
@@ -124,6 +126,7 @@ A self-contained website for demonstrating canoe polo tactics to a team, similar
 | Frame editing | Full editing (jump, insert, update, delete). One global frame duration |
 | Reset | Boats lined up at each end facing in, ball centre; confirm before reset |
 | Starting positions | One menu per team; moves that team only; Undo instead of a confirmation |
+| Zoom | The browser's own page zoom, so button and menu text gets bigger too (WCAG 2.2, 1.4.4 Resize Text) |
 | Offline | Service worker caches all app files; installable to home screen |
 | Sharing | URL with the data in the #fragment; opens in a simple viewer that autoplays after 2 s (waits for Play with Reduce Motion on) |
 | Main device | Tablet to TV, touch-first; mouse/keyboard also supported |

@@ -67,6 +67,12 @@ export class LineLayer {
     line.node.setAttribute('marker-end', 'url(#arrow)');
   }
 
+  // Drop a line that's still being drawn.
+  cancel(pointerId) {
+    this.active.get(pointerId)?.node.remove();
+    this.active.delete(pointerId);
+  }
+
   clear() {
     this.group.replaceChildren();
     this.active.clear();

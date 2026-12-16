@@ -107,8 +107,11 @@ body {
   display: block;
   width: 100%;
   height: 100%;
-  touch-action: none;
+  touch-action: pinch-zoom;
 }
+/* Zoomed in: one finger on open water moves around, except when drawing.
+   Touches on boats and the ball are kept by main.js. */
+body.zoomed #board:not([data-mode="draw"]) { touch-action: pan-x pan-y pinch-zoom; }
 
 @media (max-width: 700px) {
   .title { display: none; }
@@ -285,7 +288,7 @@ body {
   background: var(--btn);
   color: var(--text);
   font: inherit;
-  font-size: 14px;
+  font-size: 16px; /* iPhones zoom in by themselves on a menu smaller than this */
 }
 /* Frame chips sit between the transport and edit controls, wrapping to
    their own row only on narrow screens. */

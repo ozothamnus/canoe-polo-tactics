@@ -20,6 +20,8 @@ export const normAngle = (a) => ((a % 360) + 360) % 360;
 //   locked()           true while input should be ignored (e.g. playback)
 //   lines              LineLayer (for draw mode), optional
 //   onGestureEnd()     a drag/rotate finished (optional)
+//
+// Returns { busy() }.
 export function attachInput(svg, world, app) {
   // One entry per active pointer, so several fingers can act at once.
   const gestures = new Map();
@@ -147,7 +149,11 @@ export function attachInput(svg, world, app) {
     else app.onGestureEnd?.();
   };
   svg.addEventListener('pointerup', end);
-  svg.addEventListener('pointercancel', end);
+  svg.addEventListener('pointercancel', (e) => {
+    // The browser took over, e.g. a second finger turned a line into a pinch.
+    if (gestures.get(e.pointerId)?.kind === 'line') app.lines.cancel(e.pointerId);
+    end(e);
+  });
 
   // Mouse wheel over a boat rotates it.
   svg.addEventListener(
@@ -201,4 +207,9 @@ export function attachInput(svg, world, app) {
       app.onGestureEnd?.();
     }
   });
+
+  return {
+    // A finger is on a boat or the ball (or turning one).
+    busy: () => [...gestures.values()].some((g) => g.kind !== 'line'),
+  };
 }
