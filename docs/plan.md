@@ -109,3 +109,4 @@ js/animation.js   frames, playback, interpolation
 ## Phase 12 — Short screens
 
 - [x] **30. Title hidden on short screens**: on a screen up to 500px high, such as a phone held sideways, the title is hidden, as it already is on narrow screens, so the toolbar takes one line less.
+- [x] **31. Controls beside the pitch on short screens**: the title is hidden from sight only, and the toolbar is tighter so it fits on one line. Where a short screen is also at least 600 pixels wide, the Set up and animate controls go in one column beside the pitch, so the pitch keeps the full height. The animate bar is moved in the page to match (`arrangeForScreen` in `js/main.js`, `arrange` in `js/animate-mode.js`).
