@@ -256,10 +256,10 @@ tools.append(
   modeToggle.el,
   button('Clear lines', () => lines.clear()),
   courtToggle.el,
-  positionBar.toggleBtn,
   resetBtn,
   animateBtn,
   button('Save / Load', openSaved),
+  positionBar.toggleBtn,
 );
 
 // Two fingers on open water zoom the page. With a finger on a boat or the ball

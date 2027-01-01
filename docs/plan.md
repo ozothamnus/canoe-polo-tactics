@@ -104,4 +104,8 @@ js/animation.js   frames, playback, interpolation
 
 ## Phase 11 — More than one ball
 
-- [x] **29. More than one ball**: a Balls menu in the Positions row puts 1 to 4 balls on the board. Each frame keeps its own balls. Saves and share links with one ball are unchanged, and further balls are added after the first (`extraBalls` in the state, extra numbers at the end of a packed frame).
+- [x] **29. More than one ball**: the Positions row becomes the Set up row, with its button last in the toolbar, and gains a Balls menu that puts 1 to 4 balls on the board. On an upright phone the team menus are stacked as a pair. Each frame keeps its own balls. Saves and share links with one ball are unchanged, and further balls are added after the first (`extraBalls` in the state, extra numbers at the end of a packed frame).
+
+## Phase 12 — Short screens
+
+- [x] **30. Title hidden on short screens**: on a screen up to 500px high, such as a phone held sideways, the title is hidden, as it already is on narrow screens, so the toolbar takes one line less.
